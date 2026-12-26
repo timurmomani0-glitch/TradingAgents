@@ -110,16 +110,37 @@ git clone https://github.com/TauricResearch/TradingAgents.git
 cd TradingAgents
 ```
 
-Create a virtual environment in any of your favorite environment managers:
+**Tip:** run each command on its own line. Pasting a whole block into Windows PowerShell can glue lines together (e.g. `cd TradingAgentsconda ...`), so press Enter after each command.
+
+TradingAgents needs **Python 3.10 or newer** (3.12 recommended). Create an isolated environment with either conda or the built-in `venv`.
+
+**Option A — conda** (requires [Miniconda or Anaconda](https://docs.conda.io/projects/miniconda/en/latest/) to be installed first). Create the environment from the bundled file, which also installs the package:
+```bash
+conda env create -f environment.yml
+conda activate tradingagents
+```
+Or build it step by step:
 ```bash
 conda create -n tradingagents python=3.12
 conda activate tradingagents
-```
-
-Install the package and its dependencies:
-```bash
 pip install .
 ```
+
+**Option B — venv** (no extra tools; uses the Python you already have):
+```bash
+# macOS / Linux
+python3 -m venv .venv
+source .venv/bin/activate
+pip install .
+```
+```powershell
+# Windows (PowerShell)
+py -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install .
+```
+
+If `conda` is "not recognized" on Windows after installing it, open the **Anaconda Prompt** (or **Anaconda PowerShell Prompt**) from the Start menu, or run `conda init powershell` once and restart your terminal.
 
 ### Docker
 

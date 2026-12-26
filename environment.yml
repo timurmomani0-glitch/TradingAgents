@@ -1,0 +1,21 @@
+# Conda environment for TradingAgents.
+#
+# Create and activate the environment (run from the repository root, so the
+# trailing "." resolves to this project):
+#
+#   conda env create -f environment.yml
+#   conda activate tradingagents
+#
+# To update an existing environment after pulling new changes:
+#
+#   conda env update -f environment.yml --prune
+name: tradingagents
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pip
+  - pip:
+      # Installs the tradingagents package together with the dependencies
+      # declared in pyproject.toml. Equivalent to running `pip install .`.
+      - .
